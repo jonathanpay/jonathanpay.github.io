@@ -1,0 +1,49 @@
+{%- comment -%}
+  schema.org Person, generated from _data/identity.yml and _data/profiles.yml.
+
+  Why this exists: jekyll-seo-tag emits a WebSite node whose author is a bare
+  Person with only a name — no @id, no sameAs, no address. That is not enough
+  for a search engine to decide that my twenty-odd profiles describe one
+  person. This node has a stable @id and an explicit sameAs list, which is the
+  part that actually does that work.
+
+  sameAs is every profile in profiles.yml except those marked `sameas: false`.
+  Add that flag to anything you would rather not assert publicly.
+
+  Values go through `jsonify`, so quotes and non-ASCII in the YAML cannot
+  break the JSON.
+{%- endcomment -%}
+{%- assign id = site.data.identity -%}
+{%- assign same = site.data.profiles | where_exp: "p", "p.sameas != false" | map: "url" | uniq | sort -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ site.url | append: "/#person" | jsonify }},
+  "name": {{ id.name | jsonify }},
+  "givenName": {{ id.given_name | jsonify }},
+  "familyName": {{ id.family_name | jsonify }},
+  "alternateName": {{ id.alternate_names | jsonify }},
+  "url": {{ site.url | append: "/" | jsonify }},
+  "mainEntityOfPage": {{ site.url | append: "/about/" | jsonify }},
+  "image": {{ id.image | prepend: site.url | jsonify }},
+  "jobTitle": {{ id.job_title | jsonify }},
+  "description": {{ id.description | strip | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ id.locality | jsonify }},
+    "addressCountry": {{ id.country | jsonify }}
+  },
+  "worksFor": [
+    {%- for org in id.works_for %}
+    {
+      "@type": "Organization",
+      "name": {{ org.name | jsonify }},
+      "url": {{ org.url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "knowsAbout": {{ id.knows_about | jsonify }},
+  "sameAs": {{ same | jsonify }}
+}
+</script>

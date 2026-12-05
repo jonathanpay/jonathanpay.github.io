@@ -18,6 +18,10 @@
 #               dormant  — holding the handle only; hidden from /elsewhere
 #   note      one short line. Optional. Shown on /elsewhere for archive tier.
 #   gravatar  true if this is (or should be) a *verified* account on Gravatar.
+#   sameas    set to false to keep this profile OUT of the schema.org sameAs
+#             list in _includes/person-schema.html. Everything is asserted by
+#             default; use this for accounts that are mine but that I would
+#             rather not publish as identity signals.
 # ---------------------------------------------------------------------------
 
 - slug: li
@@ -157,6 +161,7 @@
   handle: jonathanpay
   url: https://steamcommunity.com/id/jonathanpay
   tier: dormant
+  sameas: false
 
 - slug: patreon
   name: Patreon
@@ -169,6 +174,7 @@
   handle: joncpay
   url: https://open.spotify.com/user/joncpay
   tier: dormant
+  sameas: false
 
 # --- Hub pages. Point inward, not outward. -------------------------------
 - slug: gravatar

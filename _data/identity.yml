@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# identity.yml — the canonical facts about me, in one place.
+#
+# Consumed by _includes/person-schema.html, which emits schema.org Person
+# JSON-LD on every page. The profile URLs in the sameAs list come from
+# _data/profiles.yml, not from here.
+#
+# The location string must match, character-for-character, what is in the
+# location field on Gravatar, about.me, Linktree and GitHub. Note the
+# lowercase "super" — that is the town's official spelling.
+# ---------------------------------------------------------------------------
+
+name: Jonathan Pay
+given_name: Jonathan
+family_name: Pay
+
+# "Jon Pay" is a live byline — it is the author slug on holisticemailmarketing.com.
+alternate_names:
+  - Jon Pay
+
+job_title: Co-Founder, Holistic Email Academy
+
+# A professional summary, deliberately not the personal bio. The bio is voice;
+# this is metadata, and it is what a search engine may surface next to my name.
+description: >-
+  Email marketing consultant and co-founder of Holistic Email Academy, with
+  more than 18 years across strategy, deliverability, design and copy.
+
+locality: Weston-super-Mare
+country: GB
+
+image: /assets/photos/portrait-2026.jpeg
+
+works_for:
+  - name: Holistic Email Academy
+    url: https://holisticemailacademy.com
+  - name: Holistic Email Marketing
+    url: https://www.holisticemailmarketing.com/
+
+knows_about:
+  - Email marketing
+  - Email deliverability
+  - Email design and development
+  - Marketing strategy
+  - Tabletop role-playing games
