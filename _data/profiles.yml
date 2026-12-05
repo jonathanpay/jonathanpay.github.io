@@ -24,19 +24,23 @@
 #             rather not publish as identity signals.
 # ---------------------------------------------------------------------------
 
+
 - slug: li
   name: LinkedIn
   handle: in/jonathanpay
   url: https://www.linkedin.com/in/jonathanpay
   tier: primary
   gravatar: true
+  note: "Joined for professional contacts. The feed now expects participation, so I participate, grudgingly."
+
 
 - slug: write
   name: Substack
   handle: "@jonathanpay"
   url: https://substack.com/@jonathanpay
   tier: primary
-  note: 'The newsletter, titled "Living the Scandalous Life". jonathanpay.substack.com reaches it too.'
+  note: "More than a micro-blog, less than a newsletter with a feed. The newsletter is titled \"Living the Scandalous Life\"; jonathanpay.substack.com reaches it too."
+
 
 - slug: bsky
   name: Bluesky
@@ -44,12 +48,16 @@
   url: https://bsky.app/profile/jonathanpay.bsky.social
   tier: primary
   gravatar: true
+  note: "Decentralised, and it still feels like the early days. Hurrah."
+
 
 - slug: yt
   name: YouTube
   handle: "@JonathanPay"
   url: https://www.youtube.com/@JonathanPay
   tier: primary
+  note: "Game streams, early RPG design thinking out loud, and the occasional conference pitch."
+
 
 - slug: gh
   name: GitHub
@@ -58,18 +66,23 @@
   tier: active
   gravatar: true
 
+
 - slug: fedi
   name: Mastodon
   handle: "@jonathanpay@mastodon.social"
   url: https://mastodon.social/@jonathanpay
   tier: active
   gravatar: true
+  note: "Decentralised, like Bluesky, though I don't use it nearly as much."
+
 
 - slug: pics
   name: Pixelfed
   handle: "@jonathanpay"
   url: https://pixelfed.social/jonathanpay
   tier: active
+  note: "Photos on a decentralised network. Hurrah."
+
 
 - slug: tiktok
   name: TikTok
@@ -77,7 +90,7 @@
   url: https://www.tiktok.com/@jonathanpay
   tier: active
   gravatar: true
-  note: Use the @ form. tiktok.com/jonathanpay without the @ serves a 404.
+
 
 - slug: twitch
   name: Twitch
@@ -86,48 +99,52 @@
   tier: active
   gravatar: true
 
+
 - slug: itch
   name: itch.io
   handle: jonathanpay
   url: https://jonathanpay.itch.io/
   tier: active
-  note: Tabletop and RPG releases.
+  note: "Early and unfinished RPG material, mostly as PDFs."
+
 
 - slug: gm
   name: StartPlaying
   handle: jonathanpay
   url: https://startplaying.games/gm/jonathanpay
   tier: active
-  note: >-
-    Paid games. Alien, Vaesen, Coriolis, Tales From The Loop, Forbidden Lands,
-    Blade Runner, LUMEN. Running public tables since 2017.
+  note: "For the off chance I run a paid online game."
+
 
 - slug: hem-write
   name: Holistic Email writing
   handle: author/jon-pay
   url: https://www.holisticemailmarketing.com/blog/author/jon-pay/
   tier: active
-  note: Seven pages of articles. Note the byline slug is jon-pay, not jonathan-pay.
+
 
 - slug: slides
   name: SlideShare
   handle: JonathanPay
   url: https://www.slideshare.net/JonathanPay
   tier: active
-  note: Conference decks. Note the capitalised handle — it is not lowercase.
+  note: "Conference slides, a long-running archive."
+
 
 - slug: pin
   name: Pinterest
   handle: jonathanpay
   url: https://www.pinterest.com/jonathanpay/
   tier: active
+  note: "Under-used mood boards, mostly for RPG vibes."
+
 
 - slug: hf
   name: Hugging Face
   handle: joncpay
   url: https://huggingface.co/joncpay
   tier: active
-  note: On the joncpay handle, not jonathanpay.
+
 
 - slug: tumblr
   name: Tumblr
@@ -135,26 +152,23 @@
   url: https://www.tumblr.com/jonathanpay
   tier: archive
   gravatar: true
+  note: "The old account. A few newer posts, never really used properly."
 
-- slug: medium
-  name: Medium
-  handle: "@jonathanpay"
-  url: https://medium.com/@jonathanpay
-  tier: archive
-  note: Superseded by Substack. Kept so old links resolve.
 
 - slug: vimeo
   name: Vimeo
   handle: jonathanpay
   url: https://vimeo.com/jonathanpay
-  tier: archive
-  note: Bio still reads "student". Update or retire it.
+  tier: dormant
+
 
 - slug: soundcloud
   name: SoundCloud
   handle: jonathanpay
   url: https://soundcloud.com/jonathanpay
   tier: archive
+  note: "Not used in a long time."
+
 
 - slug: steam
   name: Steam
@@ -163,11 +177,13 @@
   tier: dormant
   sameas: false
 
+
 - slug: patreon
   name: Patreon
   handle: jonathanpay
   url: https://www.patreon.com/jonathanpay
   tier: dormant
+
 
 - slug: spotify
   name: Spotify
@@ -177,23 +193,25 @@
   sameas: false
 
 # --- Hub pages. Point inward, not outward. -------------------------------
+
+
 - slug: gravatar
   name: Gravatar
   handle: jonathanpay
   url: https://gravatar.com/jonathanpay
   tier: active
-  note: The portable profile. Follows you into every WordPress comment field.
+  note: "Because WordPress asks for one."
+
 
 - slug: linktree
   name: Linktree
   handle: jonathanpay
   url: https://linktr.ee/jonathanpay
   tier: dormant
-  note: Reduced to a single link back here. Held to prevent handle squatting.
+
 
 - slug: aboutme
   name: about.me
   handle: jonathanpay
   url: https://about.me/jonathanpay
   tier: dormant
-  note: Ranks for your name, so kept as a corroborating signal. Not maintained.
