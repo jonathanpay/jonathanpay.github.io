@@ -1,0 +1,91 @@
+---
+layout: page
+title: Elsewhere
+permalink: /elsewhere/
+description: Every account that is actually mine, what it is for, and which ones I have stopped feeding.
+redirect_from:
+  - /links/
+  - /social/
+---
+
+{%- comment -%}
+  Reads _data/profiles.yml. Add a platform there, not here.
+  Tiers: primary (the four that matter) / active / archive. Dormant is hidden —
+  those handles are held to stop anyone else taking them, not to be visited.
+{%- endcomment -%}
+
+<style>
+  .elsewhere { --el-navy:#2c3d50; --el-mid-navy:#39536f; --el-gold:#8b7417;
+               --el-grey:#6d6d6d; --el-rule:#dbdbdb; }
+  .elsewhere p.el-intro { max-width:34em; }
+  .elsewhere h2 { margin-top:2rem; }
+  .elsewhere .el-tier-note { font-size:13px; color:var(--el-grey); margin:-0.25em 0 1.25em;
+                             max-width:34em; line-height:1.6; }
+  .elsewhere ul.el-list { list-style:none; margin:0 0 2rem; padding:0;
+                          border-top:1px solid var(--el-rule); }
+  .elsewhere ul.el-list > li { border-bottom:1px solid var(--el-rule); padding:0.85em 0;
+                               display:grid; grid-template-columns:minmax(0,10em) minmax(0,1fr);
+                               gap:0.25em 1.5em; align-items:baseline; }
+  .elsewhere .el-plat { font-style:italic; font-weight:700; font-size:17px; line-height:1.3; }
+  .elsewhere .el-plat a { color:var(--el-gold); text-decoration:none; }
+  .elsewhere .el-plat a:hover, .elsewhere .el-plat a:focus-visible { text-decoration:underline; }
+  .elsewhere .el-handle { font-size:15px; color:var(--el-navy); overflow-wrap:anywhere; }
+  .elsewhere .el-note { font-size:13px; color:var(--el-grey); line-height:1.6;
+                        grid-column:2; margin-top:0.15em; }
+  .elsewhere .el-short { font-size:13px; color:var(--el-grey); white-space:nowrap; }
+  @media (max-width:34em) {
+    .elsewhere ul.el-list > li { grid-template-columns:1fr; }
+    .elsewhere .el-note { grid-column:1; }
+  }
+</style>
+
+<div class="elsewhere">
+
+  <p class="el-intro">
+    Four places are worth your time. The rest are listed because an honest index beats
+    a dead link, and because I would rather tell you a profile is abandoned than let you
+    find out by posting into it.
+  </p>
+
+  {%- assign tiers = "primary,active,archive" | split: "," -%}
+  {%- for tier in tiers -%}
+    {%- assign rows = site.data.profiles | where: "tier", tier -%}
+    {%- if rows.size > 0 -%}
+
+      {%- if tier == "primary" -%}
+        <h2>Start here</h2>
+        <p class="el-tier-note">Maintained, read, and replied to.</p>
+      {%- elsif tier == "active" -%}
+        <h2>Also me</h2>
+        <p class="el-tier-note">Real accounts I still use, just less often.</p>
+      {%- else -%}
+        <h2>Still standing, no longer fed</h2>
+        <p class="el-tier-note">Mine, kept so old links resolve and so nobody else
+           can wear the handle. Do not expect a reply here.</p>
+      {%- endif -%}
+
+      <ul class="el-list">
+        {%- for p in rows -%}
+          <li>
+            <span class="el-plat">
+              <a href="{{ p.url }}" rel="me noopener">{{ p.name }}</a>
+            </span>
+            <span class="el-handle">
+              {{ p.handle }}
+              <span class="el-short">· {{ '/go/' | append: p.slug | append: '/' | relative_url }}</span>
+            </span>
+            {%- if p.note %}<span class="el-note">{{ p.note }}</span>{% endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endfor -%}
+
+  <h2>If you are a machine</h2>
+  <p class="el-tier-note">
+    Every link above carries <code>rel="me"</code>, so this page is the authority on which
+    accounts are mine. <a href="https://gravatar.com/jonathanpay">My Gravatar</a> carries the
+    same list in verified form. If a profile claiming to be me is not on this page, it is not me.
+  </p>
+
+</div>

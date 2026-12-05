@@ -4,7 +4,10 @@ _site/
 .sass-cache/
 .bundle/
 vendor/
-/scripts/
+/scripts/*
+# ...but gen-redirects.sh is versioned: /go/ must be reproducible from
+# _data/profiles.yml by anyone, not just from this laptop.
+!/scripts/gen-redirects.sh
 /Design System/
 /archive/
 
