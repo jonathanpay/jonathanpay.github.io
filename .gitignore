@@ -10,6 +10,7 @@ vendor/
 # _data/profiles.yml by anyone, not just from this laptop.
 !/scripts/gen-redirects.sh
 !/scripts/vendor-coriolis-tools.sh
+!/scripts/vendor-br-tools.sh
 !/scripts/vendor-design-tools.sh
 /Design System/
 /archive/
@@ -40,6 +41,18 @@ vendor/
 /tools/ctth-readings/
 /tools/ctth-sheets/
 /tools/ctth-system/
+
+# The Blade Runner tools are jonathanpay/blade-runner-rpg-tools, and
+# scripts/vendor-br-tools.sh copies them into tools/ before the build.
+# Never committed here either.
+/.br-tools/
+/tools/br-campaign.js
+/tools/br-dice.js
+/tools/br-sheets/
+/tools/br-case/
+/tools/br-vk/
+/tools/br-screen/
+/tools/br-data/
 
 # The design tools are jonathanpay/design-tools, and
 # scripts/vendor-design-tools.sh copies them into tools/ before the build.
