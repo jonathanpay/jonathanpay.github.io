@@ -38,6 +38,9 @@ defaults:
       sitemap: false
 
 exclude:
+  # Not tracked here any more: the design system lives in jp-ds. Excluded as
+  # well as gitignored, so a local working copy can never be published again.
+  - Design System
   - scripts
   - wordpress-import-report.md
   - readme.md
