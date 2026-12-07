@@ -2,7 +2,7 @@
 
 Personal site for [jonathanpay.com](https://jonathanpay.com), built with Jekyll for GitHub Pages.
 
-This repository is public, and everything in it that Jekyll can see is published. Three things that used to live here now don't.
+This repository is public, and everything in it that Jekyll can see is published. Four things that used to live here now don't.
 
 ## The design system
 
@@ -19,6 +19,14 @@ For a local build with the tools in place:
     ./scripts/vendor-coriolis-tools.sh
 
 The five stubs at `/tools/coriolis-sheets/`, `/tools/ctth-spreads/`, `/tools/icon-spreads/`, `/tools/mission-board/` and `/tools/voyage-chart-table/` are this site's own: old addresses redirecting to the current ones. They stay.
+
+## The design tools
+
+`tools/carousel-maker/`, `tools/journaling-bible/`, `tools/kintsugi-overlay/` and `tools/paste-up/` are `jonathanpay/design-tools`, vendored the same way: `deploy.yml` checks that repository out at `DESIGN_TOOLS_REF` and `scripts/vendor-design-tools.sh` copies it into `tools/`.
+
+For a local build with the tools in place:
+
+    ./scripts/vendor-design-tools.sh
 
 ## The email tools
 
