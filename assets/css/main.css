@@ -649,6 +649,139 @@ figcaption, .wp-element-caption {
 }
 
 /* ============================================================
+   Game themes for piles and cards (Blade Runner)
+   Colours are the Blade Runner tools' own: ground, amber line, cyan alt.
+   ============================================================ */
+.jp-theme-br {
+  --t-ground: #0b0c0d;
+  --t-sheet:  #121415;
+  --t-line:   #d9a24a;
+  --t-soft:   rgba(217, 162, 74, .34);
+  --t-faint:  rgba(217, 162, 74, .16);
+  --t-ink:    #e8e2d4;
+  --t-muted:  #9a927f;
+  --t-accent: #f0b650;
+  --t-alt:   #7fdcec;
+  --t-warn:   #e8845a;
+  --t-tex:
+    repeating-linear-gradient(0deg, rgba(217,162,74,.06) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 75% 0%, rgba(217,162,74,.16), transparent 62%);
+}
+
+/* Coriolis: The Great Dark. Paper theme of the tools: parchment, brown ink, red. */
+.jp-theme-ctgd {
+  --t-ground: #ebe4d4;
+  --t-sheet:  #f3eee2;
+  --t-line:   #6b4a33;
+  --t-soft:   rgba(107, 74, 51, .42);
+  --t-faint:  rgba(107, 74, 51, .16);
+  --t-ink:    #3a2618;
+  --t-muted:  #7a6250;
+  --t-accent: #b0342b;
+  --t-alt:    #2f6b4a;
+  --t-warn:   #a4561b;
+  --t-tex:
+    repeating-linear-gradient(0deg, rgba(107,74,51,.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(107,74,51,.07) 0 1px, transparent 1px 16px);
+}
+
+/* Coriolis: The Third Horizon. Dark theme of the tools: indigo ground, gold line,
+   amber accent, teal. Icon Readings sits on its own card cloth. */
+.jp-theme-ctth {
+  --t-ground: #10122a;
+  --t-sheet:  #171a36;
+  --t-line:   #d6a95a;
+  --t-soft:   rgba(214, 169, 90, .4);
+  --t-faint:  rgba(214, 169, 90, .17);
+  --t-ink:    #ece2cb;
+  --t-muted:  #a39d8e;
+  --t-accent: #e9a05a;
+  --t-alt:    #6fc2b8;
+  --t-warn:   #e39a5b;
+  --t-cloth:  #0c0c20;
+  --t-gold:   #d7ad5a;
+  --t-tex:
+    repeating-linear-gradient(0deg, rgba(214,169,90,.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(214,169,90,.07) 0 1px, transparent 1px 16px),
+    radial-gradient(ellipse at 70% 0%, rgba(111,194,184,.12), transparent 60%);
+}
+
+/* Art layer: sits across the top of a card or pile cover, fading into the ground. */
+.jp-card-art {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 11rem;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--t-tex), var(--t-ground);
+}
+.jp-card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 28%, var(--t-ground) 96%);
+}
+.jp-card-art svg { display: block; width: 100%; height: 100%; }
+.jp-card-art .ln { stroke: var(--t-line); fill: none; stroke-width: 1.5; }
+.jp-card-art .w  { stroke-width: 3; stroke-linecap: round; }
+.jp-card-art .sh { stroke: var(--t-soft); fill: var(--t-sheet); stroke-width: 1.2; }
+.jp-card-art .sl { stroke: var(--t-soft); fill: none; stroke-width: 1.2; }
+.jp-card-art .fl { stroke: var(--t-faint); fill: none; stroke-width: 1.2; }
+.jp-card-art .f  { fill: var(--t-sheet); }
+.jp-card-art .f2 { stroke: none; }
+.jp-card-art .ac { stroke: var(--t-accent); fill: none; stroke-width: 1.8; }
+.jp-card-art rect.ac.f, .jp-card-art circle.ac.f { fill: var(--t-accent); fill-opacity: .14; }
+.jp-card-art rect.ac.f2 { fill: var(--t-accent); }
+.jp-card-art .sun { fill: var(--t-accent); stroke: none; }
+.jp-card-art .cl { fill: var(--t-cloth); stroke: var(--t-gold); stroke-opacity: .45; stroke-width: 1.2; }
+.jp-card-art .gd { stroke: var(--t-gold); fill: var(--t-cloth); stroke-width: 1.5; }
+.jp-card-art .gf { fill: var(--t-gold); stroke: none; }
+.jp-card-art .hz { stroke: var(--t-soft); fill: none; stroke-width: 1; }
+.jp-card-art .dsh { stroke-dasharray: 4 4; }
+.jp-card-art .cy { stroke: var(--t-alt); fill: none; stroke-width: 1.6; }
+.jp-card-art .cy.f { fill: var(--t-sheet); }
+.jp-card-art .cyf { stroke: var(--t-alt); stroke-opacity: .45; fill: none; stroke-width: 1.2; }
+.jp-card-art .cn { stroke: var(--t-alt); stroke-width: 1.6; }
+.jp-card-art rect.cn { fill: var(--t-sheet); }
+.jp-card-art .cf { fill: var(--t-alt); stroke: none; opacity: .75; }
+.jp-card-art .fa { fill: var(--t-accent); stroke: none; opacity: .85; }
+.jp-card-art .wf { fill: var(--t-warn); stroke: none; }
+.jp-card-art .mu { fill: var(--t-muted); stroke: none; opacity: .75; }
+.jp-card-art .pp { fill: var(--t-ink); stroke: none; }
+.jp-card-art .pu { fill: var(--t-ground); stroke: var(--t-accent); stroke-width: 2; }
+.jp-card-art .gl { fill: var(--t-ink); stroke: none; }
+.jp-card-art .pin { fill: var(--t-accent); stroke: none; }
+.jp-card-art .wn2 { stroke: var(--t-warn); fill: none; stroke-width: 2; stroke-linecap: round; }
+.jp-card-art .cor { stroke: var(--t-soft); fill: none; stroke-width: 6; stroke-linejoin: round; }
+.jp-card-art line.wn { stroke: var(--t-warn); stroke-width: 1.6; }
+.jp-card-art line.sl { stroke: var(--t-soft); stroke-width: 1.4; }
+.jp-card-art rect.ln.f { fill: var(--t-sheet); }
+
+.jp-project-card.jp-themed {
+  position: relative;
+  height: 22rem;
+  background: var(--t-ground);
+  border-color: var(--t-soft);
+}
+.jp-project-card.jp-themed:hover,
+.jp-project-card.jp-themed:focus { border-color: var(--t-accent); box-shadow: 0 2px 14px var(--t-faint); }
+.jp-project-card.jp-themed > :not(.jp-card-art) { position: relative; }
+.jp-themed .jp-project-card-label { color: var(--t-accent); }
+.jp-themed .jp-project-card-title { color: var(--t-ink); }
+.jp-themed .jp-project-card-body { color: var(--t-muted); }
+
+/* Pile cover and its layers, in the same ground. */
+.jp-pile.jp-themed .jp-pile-layer { background: var(--t-sheet); border-color: var(--t-soft); }
+.jp-pile.jp-themed .jp-pile-top { background: var(--t-ground); border-color: var(--t-soft); overflow: hidden; }
+.jp-pile.jp-themed .jp-pile-art { height: 100%; border-radius: inherit; }
+.jp-pile.jp-themed .jp-pile-art::after { background: linear-gradient(to bottom, transparent 30%, var(--t-ground) 92%); }
+.jp-pile.jp-themed .jp-pile-top > :not(.jp-card-art) { position: relative; }
+.jp-pile.jp-themed .jp-pile-top-label { color: var(--t-accent); }
+.jp-pile.jp-themed .jp-pile-top-title { color: var(--t-ink); }
+.jp-pile.jp-themed .jp-pile-summary:hover .jp-pile-top,
+.jp-pile.jp-themed .jp-pile-summary:focus-visible .jp-pile-top { border-color: var(--t-accent); }
+
+/* ============================================================
    Image-overlay card (photo background + navy gradient)
    ============================================================ */
 .jp-image-card {
