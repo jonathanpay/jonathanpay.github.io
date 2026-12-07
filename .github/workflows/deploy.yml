@@ -22,6 +22,9 @@ env:
   # The same for jonathanpay/blade-runner-rpg-tools: the Blade Runner Sheets,
   # Case File, Voight-Kampff and Baseline runner, Table Screen and data page.
   BLADE_RUNNER_TOOLS_REF: v1.0.0
+  # The same for jonathanpay/alien-rpg-tools: Survey, the star system and
+  # colony generator.
+  ALIEN_TOOLS_REF: f16a5ba683878217c1abf788cf0032ac1b91140d
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
   DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
@@ -57,6 +60,19 @@ jobs:
           token: ${{ github.token }}
       - name: Vendor the Blade Runner tools into tools/
         run: scripts/vendor-br-tools.sh .br-tools
+      # The ALIEN tools are their own repository, vendored the same way.
+      #
+      # github.token can read alien-rpg-tools only while it is public. If it is
+      # private, put a PAT with read access in the ALIEN_TOOLS_TOKEN secret.
+      - name: Check out the ALIEN tools
+        uses: actions/checkout@v7
+        with:
+          repository: jonathanpay/alien-rpg-tools
+          ref: ${{ env.ALIEN_TOOLS_REF }}
+          path: .alien-tools
+          token: ${{ secrets.ALIEN_TOOLS_TOKEN || github.token }}
+      - name: Vendor the ALIEN tools into tools/
+        run: scripts/vendor-alien-tools.sh .alien-tools
       # The design tools are their own repository too, vendored the same way.
       #
       # github.token can read design-tools only while it is public. If it is
