@@ -8,6 +8,7 @@ vendor/
 # ...but gen-redirects.sh is versioned: /go/ must be reproducible from
 # _data/profiles.yml by anyone, not just from this laptop.
 !/scripts/gen-redirects.sh
+!/scripts/vendor-coriolis-tools.sh
 /Design System/
 /archive/
 
@@ -17,3 +18,22 @@ vendor/
 
 # Built WordPress plugin zip (wordpress/build-plugin.sh)
 /wordpress/dist/
+
+# The Coriolis tools are their own repository, jonathanpay/coriolis-tools, and
+# scripts/vendor-coriolis-tools.sh copies them into tools/ before the build.
+# That copy is never committed here. The /tools/ redirect stubs beside them
+# (coriolis-sheets, ctth-spreads, icon-spreads, mission-board,
+# voyage-chart-table) are this repo's own and stay tracked.
+/.coriolis-tools/
+/tools/ctgd-campaign.js
+/tools/ctgd-sphere.js
+/tools/ctth-campaign.js
+/tools/ctth-horizon.js
+/tools/ctgd-delve/
+/tools/ctgd-sheets/
+/tools/ctgd-voyage/
+/tools/ctth-atlas/
+/tools/ctth-mission/
+/tools/ctth-readings/
+/tools/ctth-sheets/
+/tools/ctth-system/

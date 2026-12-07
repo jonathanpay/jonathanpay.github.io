@@ -43,7 +43,6 @@ exclude:
   - readme.md
   - vendor
   - Gemfile.lock
-  - tests
   - wordpress
 
 collections:
