@@ -44,6 +44,10 @@ fi
 
 [ -d "$src/tools" ] || { echo "$src/tools is not there: wrong path, or a failed checkout" >&2; exit 1; }
 
+# Everything the other repository provides, noted before the checkout is cleaned
+# up, so the .gitignore check below can still see what was copied.
+VENDORED=$(ls "$src/tools")
+
 cp -R "$src/tools/." tools/
 
 missing=""
@@ -72,6 +76,21 @@ if [ -n "$private" ]; then
   echo "$private" | sed 's/^/  /' >&2
   echo "move it outside this repository; the tools import it in the browser." >&2
   exit 1
+fi
+
+# .gitignore names the vendored paths one by one, so it falls behind the moment
+# the tools repository grows a directory — which it did, with tools/ctth-data/.
+# The copy then sits there untracked, one `git add tools/` away from being
+# committed back into this repository. Say so while it is still obvious.
+if command -v git >/dev/null 2>&1 && git rev-parse --git-dir >/dev/null 2>&1; then
+  unignored=""
+  for entry in $VENDORED; do
+    git check-ignore -q "tools/$entry" || unignored="$unignored tools/$entry"
+  done
+  if [ -n "$unignored" ]; then
+    echo "warning: vendored but not in .gitignore:$unignored" >&2
+    echo "         add them, or they can be committed into this repository by accident." >&2
+  fi
 fi
 
 echo "vendored $(echo $TOOLS | wc -w) Coriolis tools and 4 shared scripts into tools/"
