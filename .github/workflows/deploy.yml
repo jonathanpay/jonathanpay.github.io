@@ -18,7 +18,7 @@ env:
   # Which release of jonathanpay/coriolis-tools gets published. A tag
   # ("v1.0.0") or a full commit SHA. Bump it to ship a tool change; until it
   # moves, the live site keeps serving the release named here.
-  CORIOLIS_TOOLS_REF: 677c68d7cbe2fd4f7977632dc7ebf5f3f646e93c
+  CORIOLIS_TOOLS_REF: bd6981c7233380849773d68273ed9bf44c63c83f
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
   DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
