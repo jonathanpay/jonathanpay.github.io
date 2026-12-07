@@ -21,7 +21,7 @@ env:
   CORIOLIS_TOOLS_REF: bd6981c7233380849773d68273ed9bf44c63c83f
   # The same for jonathanpay/blade-runner-rpg-tools: the Blade Runner Sheets,
   # Case File, Voight-Kampff and Baseline runner, Table Screen and data page.
-  BLADE_RUNNER_TOOLS_REF: 919763e417d4072429d7789cec012dc427927d98
+  BLADE_RUNNER_TOOLS_REF: v1.0.0
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
   DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
