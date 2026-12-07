@@ -10,6 +10,7 @@ vendor/
 # _data/profiles.yml by anyone, not just from this laptop.
 !/scripts/gen-redirects.sh
 !/scripts/vendor-coriolis-tools.sh
+!/scripts/vendor-design-tools.sh
 /Design System/
 /archive/
 
@@ -39,3 +40,12 @@ vendor/
 /tools/ctth-readings/
 /tools/ctth-sheets/
 /tools/ctth-system/
+
+# The design tools are jonathanpay/design-tools, and
+# scripts/vendor-design-tools.sh copies them into tools/ before the build.
+# Never committed here either.
+/.design-tools/
+/tools/carousel-maker/
+/tools/journaling-bible/
+/tools/kintsugi-overlay/
+/tools/paste-up/

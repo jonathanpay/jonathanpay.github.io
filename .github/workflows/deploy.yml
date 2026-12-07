@@ -19,6 +19,9 @@ env:
   # ("v1.0.0") or a full commit SHA. Bump it to ship a tool change; until it
   # moves, the live site keeps serving the release named here.
   CORIOLIS_TOOLS_REF: d8d578e42932d848ffc27b95150dc9a803d22f93
+  # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
+  # Bible Generator, Kintsugi Overlay Generator and Paste-up.
+  DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
 
 jobs:
   build:
@@ -40,6 +43,21 @@ jobs:
           token: ${{ secrets.CORIOLIS_TOOLS_TOKEN || github.token }}
       - name: Vendor the Coriolis tools into tools/
         run: scripts/vendor-coriolis-tools.sh .coriolis-tools
+      # The design tools are their own repository too, vendored the same way.
+      #
+      # It is private, so github.token cannot read it. DESIGN_TOOLS_TOKEN must
+      # hold a fine-grained PAT with read-only Contents access to
+      # jonathanpay/design-tools. If the repository is made public, the
+      # secret can go and github.token will do.
+      - name: Check out the design tools
+        uses: actions/checkout@v7
+        with:
+          repository: jonathanpay/design-tools
+          ref: ${{ env.DESIGN_TOOLS_REF }}
+          path: .design-tools
+          token: ${{ secrets.DESIGN_TOOLS_TOKEN || github.token }}
+      - name: Vendor the design tools into tools/
+        run: scripts/vendor-design-tools.sh .design-tools
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

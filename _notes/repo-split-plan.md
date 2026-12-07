@@ -150,13 +150,13 @@ alone deliberately.
 4. Not moving
 -------------
 
-- `tools/journaling-bible/`, `tools/kintsugi-overlay/`, `tools/paste-up/` —
-  ~270 KB of LTSL Substack helpers with no repo anywhere. Small, site-shaped,
-  no cross-repo dependency. Leaving them costs nothing.
-- `tools/carousel-maker/` — 1.5 MB, and there is an archived private
-  `jonathanpay/carousel-maker` holding the older lineage. Either unarchive that
-  and make it canonical, or leave this copy and let the archive stay an archive.
-  Not decided; not urgent.
+- ~~`tools/journaling-bible/`, `tools/kintsugi-overlay/`, `tools/paste-up/`,
+  `tools/carousel-maker/`~~ — moved after all, on 2026-12-07, to their own
+  private repo `jonathanpay/design-tools`, with history. Vendored the same way
+  as the Coriolis tools, at `DESIGN_TOOLS_REF`, by
+  `scripts/vendor-design-tools.sh`. The archived private
+  `jonathanpay/carousel-maker` holding the Carousel Maker's older lineage is
+  untouched, and still an archive.
 - `wordpress/jonathanpay-com/additional.css` — WordPress theme CSS in a Pages
   repo. Odd, 2 files, excluded from the Jekyll build already.
 
