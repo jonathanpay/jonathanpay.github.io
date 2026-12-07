@@ -11,6 +11,7 @@ vendor/
 !/scripts/gen-redirects.sh
 !/scripts/vendor-coriolis-tools.sh
 !/scripts/vendor-br-tools.sh
+!/scripts/vendor-alien-tools.sh
 !/scripts/vendor-design-tools.sh
 /Design System/
 /archive/
@@ -53,6 +54,12 @@ vendor/
 /tools/br-vk/
 /tools/br-screen/
 /tools/br-data/
+
+# The ALIEN tools are jonathanpay/alien-rpg-tools, and
+# scripts/vendor-alien-tools.sh copies them into tools/ before the build.
+# Never committed here either.
+/.alien-tools/
+/tools/alien-worlds/
 
 # The design tools are jonathanpay/design-tools, and
 # scripts/vendor-design-tools.sh copies them into tools/ before the build.

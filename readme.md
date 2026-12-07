@@ -20,6 +20,14 @@ For a local build with the tools in place:
 
 The five stubs at `/tools/coriolis-sheets/`, `/tools/ctth-spreads/`, `/tools/icon-spreads/`, `/tools/mission-board/` and `/tools/voyage-chart-table/` are this site's own: old addresses redirecting to the current ones. They stay.
 
+## The ALIEN tools
+
+`tools/alien-worlds/` is `jonathanpay/alien-rpg-tools`, vendored the same way: `deploy.yml` checks that repository out at `ALIEN_TOOLS_REF` and `scripts/vendor-alien-tools.sh` copies it into `tools/`. The workflow reads it with `github.token`, which works only while that repository is public; if it goes private, add a PAT with read access as the `ALIEN_TOOLS_TOKEN` secret.
+
+For a local build with the tools in place:
+
+    ./scripts/vendor-alien-tools.sh
+
 ## The design tools
 
 `tools/carousel-maker/`, `tools/journaling-bible/`, `tools/kintsugi-overlay/` and `tools/paste-up/` are `jonathanpay/design-tools`, vendored the same way: `deploy.yml` checks that repository out at `DESIGN_TOOLS_REF` and `scripts/vendor-design-tools.sh` copies it into `tools/`.
