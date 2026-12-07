@@ -152,7 +152,7 @@ alone deliberately.
 
 - ~~`tools/journaling-bible/`, `tools/kintsugi-overlay/`, `tools/paste-up/`,
   `tools/carousel-maker/`~~ — moved after all, on 2026-12-07, to their own
-  private repo `jonathanpay/design-tools`, with history. Vendored the same way
+  public repo `jonathanpay/design-tools`, with history. Vendored the same way
   as the Coriolis tools, at `DESIGN_TOOLS_REF`, by
   `scripts/vendor-design-tools.sh`. The archived private
   `jonathanpay/carousel-maker` holding the Carousel Maker's older lineage is

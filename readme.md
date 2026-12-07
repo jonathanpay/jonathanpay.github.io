@@ -24,7 +24,7 @@ The five stubs at `/tools/coriolis-sheets/`, `/tools/ctth-spreads/`, `/tools/ico
 
 `tools/carousel-maker/`, `tools/journaling-bible/`, `tools/kintsugi-overlay/` and `tools/paste-up/` are `jonathanpay/design-tools`, vendored the same way: `deploy.yml` checks that repository out at `DESIGN_TOOLS_REF` and `scripts/vendor-design-tools.sh` copies it into `tools/`.
 
-That repository is private, so the deploy reads it with the `DESIGN_TOOLS_TOKEN` secret. For a local build:
+For a local build with the tools in place:
 
     ./scripts/vendor-design-tools.sh
 

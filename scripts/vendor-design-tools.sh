@@ -14,8 +14,7 @@
 #
 # Either way the copy is gitignored, so it never lands in a commit here. The
 # release it takes comes from DESIGN_TOOLS_REF in .github/workflows/deploy.yml
-# unless the environment already sets that variable. A local clone of a
-# private repository needs your own git credentials; CI uses a token.
+# unless the environment already sets that variable.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

@@ -45,10 +45,8 @@ jobs:
         run: scripts/vendor-coriolis-tools.sh .coriolis-tools
       # The design tools are their own repository too, vendored the same way.
       #
-      # It is private, so github.token cannot read it. DESIGN_TOOLS_TOKEN must
-      # hold a fine-grained PAT with read-only Contents access to
-      # jonathanpay/design-tools. If the repository is made public, the
-      # secret can go and github.token will do.
+      # github.token can read design-tools only while it is public. If it is
+      # private, put a PAT with read access in the DESIGN_TOOLS_TOKEN secret.
       - name: Check out the design tools
         uses: actions/checkout@v7
         with:
