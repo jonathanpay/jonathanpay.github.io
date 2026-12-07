@@ -685,24 +685,25 @@ figcaption, .wp-element-caption {
     repeating-linear-gradient(90deg, rgba(107,74,51,.07) 0 1px, transparent 1px 16px);
 }
 
-/* Coriolis: The Third Horizon. Paper theme: parchment, navy ink, rust and teal;
-   Icon Readings brings its own navy card cloth with gold. */
+/* Coriolis: The Third Horizon. Dark theme of the tools: indigo ground, gold line,
+   amber accent, teal. Icon Readings sits on its own card cloth. */
 .jp-theme-ctth {
-  --t-ground: #ece5d6;
-  --t-sheet:  #f6f1e6;
-  --t-line:   #23305c;
-  --t-soft:   rgba(35, 48, 92, .4);
-  --t-faint:  rgba(35, 48, 92, .15);
-  --t-ink:    #1d2340;
-  --t-muted:  #5f6380;
-  --t-accent: #b4482a;
-  --t-alt:    #1f6f6b;
-  --t-warn:   #a4561b;
-  --t-cloth:  #121233;
+  --t-ground: #10122a;
+  --t-sheet:  #171a36;
+  --t-line:   #d6a95a;
+  --t-soft:   rgba(214, 169, 90, .4);
+  --t-faint:  rgba(214, 169, 90, .17);
+  --t-ink:    #ece2cb;
+  --t-muted:  #a39d8e;
+  --t-accent: #e9a05a;
+  --t-alt:    #6fc2b8;
+  --t-warn:   #e39a5b;
+  --t-cloth:  #0c0c20;
   --t-gold:   #d7ad5a;
   --t-tex:
-    repeating-linear-gradient(0deg, rgba(35,48,92,.07) 0 1px, transparent 1px 16px),
-    repeating-linear-gradient(90deg, rgba(35,48,92,.07) 0 1px, transparent 1px 16px);
+    repeating-linear-gradient(0deg, rgba(214,169,90,.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(214,169,90,.07) 0 1px, transparent 1px 16px),
+    radial-gradient(ellipse at 70% 0%, rgba(111,194,184,.12), transparent 60%);
 }
 
 /* Art layer: sits across the top of a card or pile cover, fading into the ground. */
