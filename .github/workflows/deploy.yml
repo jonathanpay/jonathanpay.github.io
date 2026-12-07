@@ -14,11 +14,32 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # Which release of jonathanpay/coriolis-tools gets published. A tag
+  # ("v1.0.0") or a full commit SHA. Bump it to ship a tool change; until it
+  # moves, the live site keeps serving the release named here.
+  CORIOLIS_TOOLS_REF: f247988ca0a0adb6e8a13e1e350cdd2c37662a9d
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The Coriolis tools are their own repository. Their pages load scripts
+      # from absolute /tools/... paths, so they are copied into tools/ before
+      # Jekyll runs and keep the addresses they have always had.
+      #
+      # github.token can read coriolis-tools only while it is public. If it is
+      # private, put a PAT with read access in the CORIOLIS_TOOLS_TOKEN secret.
+      - name: Check out the Coriolis tools
+        uses: actions/checkout@v7
+        with:
+          repository: jonathanpay/coriolis-tools
+          ref: ${{ env.CORIOLIS_TOOLS_REF }}
+          path: .coriolis-tools
+          token: ${{ secrets.CORIOLIS_TOOLS_TOKEN || github.token }}
+      - name: Vendor the Coriolis tools into tools/
+        run: scripts/vendor-coriolis-tools.sh .coriolis-tools
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

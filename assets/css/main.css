@@ -1,7 +1,8 @@
 /* ============================================================
    Jonathan Pay — site styles
-   Adapted from the Jonathan Pay Design System (colors_and_type.css
-   + ui_kits/website/kit.css) for the Jekyll site.
+   Adapted for the Jekyll site from the Jonathan Pay design system
+   (colors_and_type.css + ui_kits/website/kit.css), which lives in the
+   private jonathanpay/jp-ds repository, not here.
    ============================================================ */
 
 @font-face {
