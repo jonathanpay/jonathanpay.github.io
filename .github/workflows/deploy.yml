@@ -19,6 +19,9 @@ env:
   # ("v1.0.0") or a full commit SHA. Bump it to ship a tool change; until it
   # moves, the live site keeps serving the release named here.
   CORIOLIS_TOOLS_REF: bd6981c7233380849773d68273ed9bf44c63c83f
+  # The same for jonathanpay/blade-runner-rpg-tools: the Blade Runner Sheets,
+  # Case File, Voight-Kampff and Baseline runner, Table Screen and data page.
+  BLADE_RUNNER_TOOLS_REF: v1.0.0
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
   DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
@@ -43,6 +46,17 @@ jobs:
           token: ${{ secrets.CORIOLIS_TOOLS_TOKEN || github.token }}
       - name: Vendor the Coriolis tools into tools/
         run: scripts/vendor-coriolis-tools.sh .coriolis-tools
+      # The Blade Runner tools are their own repository, vendored the same way.
+      # The repository is public, so github.token can read it; no secret needed.
+      - name: Check out the Blade Runner tools
+        uses: actions/checkout@v7
+        with:
+          repository: jonathanpay/blade-runner-rpg-tools
+          ref: ${{ env.BLADE_RUNNER_TOOLS_REF }}
+          path: .br-tools
+          token: ${{ github.token }}
+      - name: Vendor the Blade Runner tools into tools/
+        run: scripts/vendor-br-tools.sh .br-tools
       # The design tools are their own repository too, vendored the same way.
       #
       # github.token can read design-tools only while it is public. If it is
