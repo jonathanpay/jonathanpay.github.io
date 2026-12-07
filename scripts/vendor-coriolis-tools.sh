@@ -61,4 +61,17 @@ if [ -n "$missing" ]; then
   exit 1
 fi
 
+# The tools' tables are transcribed from the printed rulebooks and must never be
+# served. .gitignore stops them being committed and _config.yml stops Jekyll
+# publishing them, but this runs on every deploy, so it is the one check that
+# fails the build rather than quietly leaving a file in place. Any hit here
+# means a private file reached tools/ some way the other two did not cover.
+private=$(find tools -name '*.private.json' -o -type d -name private | sort)
+if [ -n "$private" ]; then
+  echo "rulebook data found under tools/, which must never be published:" >&2
+  echo "$private" | sed 's/^/  /' >&2
+  echo "move it outside this repository; the tools import it in the browser." >&2
+  exit 1
+fi
+
 echo "vendored $(echo $TOOLS | wc -w) Coriolis tools and 4 shared scripts into tools/"

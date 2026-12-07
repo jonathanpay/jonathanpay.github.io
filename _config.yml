@@ -41,6 +41,12 @@ exclude:
   # Not tracked here any more: the design system lives in jp-ds. Excluded as
   # well as gitignored, so a local working copy can never be published again.
   - Design System
+  # Coriolis rulebook data. .gitignore stops it being committed, but Jekyll
+  # publishes what is on disk, ignored or not — so exclude it here too. Without
+  # this, a private data file kept next to a tool's sample.json would be served
+  # at a public URL by a local build.
+  - "*.private.json"
+  - private
   - scripts
   - wordpress-import-report.md
   - readme.md
