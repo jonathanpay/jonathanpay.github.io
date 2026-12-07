@@ -518,6 +518,137 @@ figcaption, .wp-element-caption {
 }
 
 /* ============================================================
+   Card piles (expandable stacks of project cards)
+   ============================================================ */
+.jp-piles { display: flex; flex-direction: column; gap: 1.75rem; }
+.jp-pile { border-bottom: 1px solid var(--jp-light-grey); padding-bottom: 1.75rem; }
+.jp-pile:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.jp-pile-summary {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-2);
+}
+.jp-pile-summary::-webkit-details-marker { display: none; }
+.jp-pile-summary:focus-visible { outline: 2px solid var(--jp-highlight-gold); outline-offset: 6px; }
+
+/* The stack: two plain cards behind a cover card. */
+.jp-pile-stack {
+  position: relative;
+  flex: 0 0 12.5rem;
+  height: 9rem;
+  margin: 0.5rem 0.75rem 0.5rem 0.25rem;
+}
+.jp-pile-layer,
+.jp-pile-top {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--jp-light-grey);
+  border-radius: var(--radius-2);
+  background: var(--jp-white);
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), border-color 150ms ease, box-shadow 150ms ease;
+}
+.jp-pile-layer--3 { transform: translate(14px, 9px) rotate(3.5deg); }
+.jp-pile-layer--2 { transform: translate(7px, 4px) rotate(1.5deg); }
+.jp-pile-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.jp-pile-top-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jp-link-gold);
+  margin-bottom: 0.3rem;
+}
+.jp-pile-top-title {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--jp-navy);
+}
+.jp-pile-summary:hover .jp-pile-top,
+.jp-pile-summary:focus-visible .jp-pile-top { border-color: var(--jp-link-gold); }
+.jp-pile-summary:hover .jp-pile-layer--2 { transform: translate(11px, 5px) rotate(2.5deg); }
+.jp-pile-summary:hover .jp-pile-layer--3 { transform: translate(22px, 10px) rotate(5.5deg); }
+
+/* Open: the pile spreads out and the cards below take over. */
+.jp-pile[open] .jp-pile-layer--2 { transform: translate(-6px, 3px) rotate(-3deg); }
+.jp-pile[open] .jp-pile-layer--3 { transform: translate(6px, 3px) rotate(3deg); }
+
+.jp-pile-text { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.jp-pile-name {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--jp-navy);
+}
+.jp-pile-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jp-link-gold);
+}
+.jp-pile-blurb { font-size: 0.95rem; line-height: 1.5; color: var(--jp-mid-grey); max-width: 30rem; }
+.jp-pile-cue {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--jp-navy);
+}
+.jp-pile-cue::before { content: attr(data-closed); }
+.jp-pile-cue::after { content: "\2193"; margin-left: 0.4em; display: inline-block; transition: transform 200ms ease; }
+.jp-pile[open] .jp-pile-cue::before { content: attr(data-open); }
+.jp-pile[open] .jp-pile-cue::after { transform: rotate(180deg); }
+
+.jp-pile-cards { margin-top: 1.75rem; }
+.jp-pile[open] .jp-pile-cards > .jp-project-card {
+  animation: jp-fan-out 420ms cubic-bezier(.2,.8,.2,1) both;
+}
+.jp-pile-cards > .jp-project-card:nth-child(2) { animation-delay: 50ms; }
+.jp-pile-cards > .jp-project-card:nth-child(3) { animation-delay: 100ms; }
+.jp-pile-cards > .jp-project-card:nth-child(4) { animation-delay: 150ms; }
+.jp-pile-cards > .jp-project-card:nth-child(5) { animation-delay: 200ms; }
+.jp-pile-cards > .jp-project-card:nth-child(6) { animation-delay: 250ms; }
+.jp-pile-cards > .jp-project-card:nth-child(n+7) { animation-delay: 300ms; }
+@keyframes jp-fan-out {
+  from { opacity: 0; transform: translateY(-2.5rem) rotate(-3deg) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* A group with one tool: no pile, just a heading and the card. */
+.jp-pile-single-title {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--jp-navy);
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 560px) {
+  .jp-pile-summary { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .jp-pile-stack { flex: none; width: 12.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp-pile-layer, .jp-pile-top, .jp-pile-cue::after { transition: none; }
+  .jp-pile[open] .jp-pile-cards > .jp-project-card { animation: none; }
+}
+
+/* ============================================================
    Image-overlay card (photo background + navy gradient)
    ============================================================ */
 .jp-image-card {
