@@ -23,7 +23,7 @@ REPO=jonathanpay/blade-runner-rpg-tools
 
 # Every tool the other repository is expected to provide. If one is missing the
 # build stops here rather than deploying a site with holes in it.
-TOOLS="br-sheets br-case br-vk br-screen br-data"
+TOOLS="br-sheets br-case br-vk br-screen br-op br-data"
 
 src="${1:-}"
 cleanup=""

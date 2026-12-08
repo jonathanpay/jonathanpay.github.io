@@ -21,7 +21,7 @@ env:
   CORIOLIS_TOOLS_REF: bd6981c7233380849773d68273ed9bf44c63c83f
   # The same for jonathanpay/blade-runner-rpg-tools: the Blade Runner Sheets,
   # Case File, Voight-Kampff and Baseline runner, Table Screen and data page.
-  BLADE_RUNNER_TOOLS_REF: v1.0.0
+  BLADE_RUNNER_TOOLS_REF: v1.1.0
   # The same for jonathanpay/alien-rpg-tools: Survey, the star system and
   # colony generator.
   ALIEN_TOOLS_REF: fa74bf17abfdccb0c87e92b448398611ed5046e7
