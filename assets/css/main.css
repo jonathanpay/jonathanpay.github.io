@@ -667,7 +667,7 @@ figcaption, .wp-element-caption {
 .jp-project-card--img .jp-project-card-body { -webkit-line-clamp: 4; }
 
 /* The card body takes the colour of its image: HEA green or cyan. */
-.jp-project-card--green { --c: #21bf3d; }
+.jp-project-card--green { --c: #0e8326; }   /* HEA green, darkened until white text reaches 4.5:1 */
 .jp-project-card--cyan  { --c: #22cef2; }
 .jp-project-card--green,
 .jp-project-card--cyan { background: var(--c); border-color: var(--c); }
