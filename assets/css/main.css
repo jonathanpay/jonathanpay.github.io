@@ -734,6 +734,38 @@ figcaption, .wp-element-caption {
     radial-gradient(ellipse at 70% 0%, rgba(111,194,184,.12), transparent 60%);
 }
 
+/* Social & collage: each tool takes its own palette. */
+.jp-theme-paste {   /* Paste-up: the self-healing cutting mat */
+  --t-ground: #2e5a4c; --t-sheet: #f4f1e8; --t-line: #f4f1e8;
+  --t-soft: rgba(255,255,255,.4); --t-faint: rgba(255,255,255,.14);
+  --t-ink: #ffffff; --t-muted: #bcd2c9; --t-accent: #dfb81f; --t-alt: #244a3e; --t-warn: #e8907e;
+  --t-tex:
+    linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 8px 8px;
+}
+.jp-theme-carousel {   /* Carousel Maker: navy and gold, cream and plum slides */
+  --t-ground: #2c3d50; --t-sheet: #f4eedb; --t-line: #dfb81f;
+  --t-soft: rgba(223,184,31,.4); --t-faint: rgba(255,255,255,.12);
+  --t-ink: #ffffff; --t-muted: #aab3bf; --t-accent: #dfb81f; --t-alt: #8fb3d9; --t-warn: #e8907e;
+  --t-plum: #3d2a35;
+  --t-tex: radial-gradient(ellipse at 70% 0%, rgba(223,184,31,.2), transparent 62%);
+}
+.jp-theme-jbible {   /* Journaling Bible: dark app, pale page, black print, blue marginalia */
+  --t-ground: #0f0f10; --t-sheet: #f0f1ed; --t-line: #7c5cff;
+  --t-soft: rgba(124,92,255,.45); --t-faint: rgba(124,92,255,.18);
+  --t-ink: #e6e6e8; --t-muted: #888892; --t-accent: #8a6cff; --t-alt: #004aad; --t-warn: #e05555;
+  --t-print: #1a1a1a; --t-blue: #004aad;
+  --t-tex: radial-gradient(ellipse at 30% 0%, rgba(124,92,255,.22), transparent 60%);
+}
+.jp-theme-kintsugi {   /* Kintsugi Overlay: black and white photo, bold gold */
+  --t-ground: #0f0f10; --t-sheet: #1a1a1c; --t-line: #dfb81f;
+  --t-soft: rgba(223,184,31,.4); --t-faint: rgba(223,184,31,.16);
+  --t-ink: #e6e6e8; --t-muted: #888892; --t-accent: #dfb81f; --t-alt: #888892; --t-warn: #e05555;
+  --t-tex: radial-gradient(ellipse at 70% 0%, rgba(223,184,31,.16), transparent 60%);
+}
+
 /* Art layer: sits across the top of a card or pile cover, fading into the ground. */
 .jp-card-art {
   position: absolute;
@@ -778,6 +810,23 @@ figcaption, .wp-element-caption {
 .jp-card-art .pp { fill: var(--t-ink); stroke: none; }
 .jp-card-art .pu { fill: var(--t-ground); stroke: var(--t-accent); stroke-width: 2; }
 .jp-card-art .gl { fill: var(--t-ink); stroke: none; }
+.jp-card-art .pa { fill: var(--t-sheet); stroke: none; }
+.jp-card-art .pa2 { fill: var(--t-sheet); stroke: none; opacity: .88; }
+.jp-card-art .sd { fill: #000; fill-opacity: .22; stroke: none; }
+.jp-card-art .pl { fill: var(--t-plum); stroke: none; }
+.jp-card-art .gl { fill: var(--t-accent); stroke: none; }
+.jp-card-art .pk { stroke: var(--t-print, #1a1a1a); fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: .8; }
+.jp-card-art .bl { stroke: var(--t-blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jp-card-art .cut { stroke: var(--t-ink); stroke-dasharray: 4 3; fill: none; stroke-width: 1.6; }
+.jp-card-art .nv { stroke: var(--t-ground); fill: none; stroke-width: 2; stroke-linecap: round; }
+.jp-card-art .nvf { fill: var(--t-ground); stroke: none; opacity: .75; }
+.jp-card-art .cd { fill: var(--t-sheet); stroke: none; opacity: .35; }
+.jp-card-art .cd.on { fill: var(--t-accent); opacity: 1; }
+.jp-card-art .g1 { fill: #2b2b2e; stroke: none; }
+.jp-card-art .g2 { fill: #5c5c61; stroke: none; }
+.jp-card-art .g3 { fill: #98989d; stroke: none; }
+.jp-card-art .g4 { fill: #d4d4d8; stroke: none; }
+.jp-card-art .goldl { stroke: var(--t-accent); fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 .jp-card-art .pin { fill: var(--t-accent); stroke: none; }
 .jp-card-art .wn2 { stroke: var(--t-warn); fill: none; stroke-width: 2; stroke-linecap: round; }
 .jp-card-art .cor { stroke: var(--t-soft); fill: none; stroke-width: 6; stroke-linejoin: round; }
