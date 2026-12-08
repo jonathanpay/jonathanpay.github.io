@@ -23,7 +23,7 @@ REPO=jonathanpay/alien-rpg-tools
 
 # Every tool the other repository is expected to provide. If one is missing the
 # build stops here rather than deploying a site with holes in it.
-TOOLS="alien-worlds alien-colony"
+TOOLS="alien-worlds alien-colony alien-mission"
 
 src="${1:-}"
 cleanup=""
