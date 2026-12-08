@@ -673,6 +673,16 @@ figcaption, .wp-element-caption {
 .jp-project-card--cyan { background: var(--c); border-color: var(--c); }
 .jp-project-card--green:hover, .jp-project-card--green:focus,
 .jp-project-card--cyan:hover,  .jp-project-card--cyan:focus { border-color: #000; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+/* Ease the bright green of the image into the darker body. */
+.jp-project-card--green { position: relative; }
+.jp-project-card--green::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  aspect-ratio: 1200 / 630;
+  background: linear-gradient(to bottom, rgba(14, 131, 38, 0) 80%, #0e8326 100%);
+  pointer-events: none;
+}
 /* Cyan keeps black text. Green takes white, as in its images. */
 .jp-project-card--cyan  .jp-project-card-label,
 .jp-project-card--cyan  .jp-project-card-title { color: #000; }
