@@ -22,7 +22,7 @@ The five stubs at `/tools/coriolis-sheets/`, `/tools/ctth-spreads/`, `/tools/ico
 
 ## The ALIEN tools
 
-`tools/alien-worlds/` is `jonathanpay/alien-rpg-tools`, vendored the same way: `deploy.yml` checks that repository out at `ALIEN_TOOLS_REF` and `scripts/vendor-alien-tools.sh` copies it into `tools/`. The workflow reads it with `github.token`, which works only while that repository is public; if it goes private, add a PAT with read access as the `ALIEN_TOOLS_TOKEN` secret.
+`tools/alien-worlds/` (Survey) and `tools/alien-colony/` (Colony Cycle) are `jonathanpay/alien-rpg-tools`, vendored the same way: `deploy.yml` checks that repository out at `ALIEN_TOOLS_REF` and `scripts/vendor-alien-tools.sh` copies it into `tools/`. The workflow reads it with `github.token`, which works only while that repository is public; if it goes private, add a PAT with read access as the `ALIEN_TOOLS_TOKEN` secret.
 
 For a local build with the tools in place:
 

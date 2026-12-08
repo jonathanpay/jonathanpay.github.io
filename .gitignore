@@ -60,6 +60,7 @@ vendor/
 # Never committed here either.
 /.alien-tools/
 /tools/alien-worlds/
+/tools/alien-colony/
 
 # The design tools are jonathanpay/design-tools, and
 # scripts/vendor-design-tools.sh copies them into tools/ before the build.
