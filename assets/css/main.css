@@ -759,6 +759,16 @@ figcaption, .wp-element-caption {
     radial-gradient(ellipse at 70% 0%, rgba(111,194,184,.12), transparent 60%);
 }
 
+/* ALIEN RPG: the tools' dark theme, phosphor green on near-black with amber. */
+.jp-theme-alien {
+  --t-ground: #060908; --t-sheet: #0c1210; --t-line: #7fe0a4;
+  --t-soft: rgba(127,224,164,.42); --t-faint: rgba(127,224,164,.16);
+  --t-ink: #c9f2d6; --t-muted: #6f9c80; --t-accent: #f0b45a; --t-alt: #c9f2d6; --t-warn: #f0b45a;
+  --t-tex:
+    repeating-linear-gradient(0deg, rgba(127,224,164,.05) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at 35% 0%, rgba(127,224,164,.16), transparent 62%);
+}
+
 /* Social & collage: each tool takes its own palette. */
 .jp-theme-paste {   /* Paste-up: the self-healing cutting mat */
   --t-ground: #2e5a4c; --t-sheet: #f4f1e8; --t-line: #f4f1e8;
@@ -852,6 +862,7 @@ figcaption, .wp-element-caption {
 .jp-card-art .g3 { fill: #98989d; stroke: none; }
 .jp-card-art .g4 { fill: #d4d4d8; stroke: none; }
 .jp-card-art .goldl { stroke: var(--t-accent); fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.jp-card-art .sw { fill: var(--t-line); fill-opacity: .13; stroke: none; }
 .jp-card-art .pin { fill: var(--t-accent); stroke: none; }
 .jp-card-art .wn2 { stroke: var(--t-warn); fill: none; stroke-width: 2; stroke-linecap: round; }
 .jp-card-art .cor { stroke: var(--t-soft); fill: none; stroke-width: 6; stroke-linejoin: round; }
