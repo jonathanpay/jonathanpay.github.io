@@ -24,7 +24,7 @@ env:
   BLADE_RUNNER_TOOLS_REF: v1.1.0
   # The same for jonathanpay/alien-rpg-tools: Survey, the star system and
   # colony generator.
-  ALIEN_TOOLS_REF: 7f7acd455aec569d24880f680b66f4b7204fd72d
+  ALIEN_TOOLS_REF: 512151f88dee9877d134f2d88d86ff7ca6ae1cb5
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
   DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90

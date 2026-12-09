@@ -64,6 +64,7 @@ vendor/
 /tools/alien-colony/
 /tools/alien-mission/
 /tools/alien-marine/
+/tools/alien-sheets/
 
 # The design tools are jonathanpay/design-tools, and
 # scripts/vendor-design-tools.sh copies them into tools/ before the build.
