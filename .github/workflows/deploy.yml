@@ -27,7 +27,7 @@ env:
   ALIEN_TOOLS_REF: e752240064a44cbb67736830ed5495d605d3a256
   # The same for jonathanpay/design-tools: the Carousel Maker, Journaling
   # Bible Generator, Kintsugi Overlay Generator and Paste-up.
-  DESIGN_TOOLS_REF: 82497590d18846b3169ede75ab8d224a68935f90
+  DESIGN_TOOLS_REF: 1824f1179a6ad0447617aa1d59125e15d48bfb83
 
 jobs:
   build:
