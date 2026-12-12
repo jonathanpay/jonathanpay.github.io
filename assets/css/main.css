@@ -1202,3 +1202,4 @@ figcaption, .wp-element-caption {
 @media (max-width: 600px) {
   .jp-archive-item { grid-template-columns: 1fr; }
 }
+.jp-pile-note { margin: 1rem 0 0; font-size: 0.9rem; opacity: 0.8; }
