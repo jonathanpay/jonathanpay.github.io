@@ -456,6 +456,8 @@ figcaption, .wp-element-caption {
 
 .jp-about-body p { font-size: 1rem; line-height: 1.7; margin: 0 0 1em; color: var(--jp-black); }
 .jp-about-body p:last-child { margin: 0; }
+.jp-about-body ul { font-size: 1rem; line-height: 1.7; margin: 0 0 1.5em; color: var(--jp-black); }
+.jp-about-body ul:last-child { margin-bottom: 0; }
 
 /* ============================================================
    Project cards (bordered, non-photo variant)
