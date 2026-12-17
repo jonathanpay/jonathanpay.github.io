@@ -15,54 +15,50 @@ sitemap: false
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&family=Bebas+Neue&display=swap">
 <style>
+  /* Matches Jon's hand-made Pixelfed shares: the featured image fills the
+     square under a dark wash, with the category, title and opening lines
+     centred over the lower half. */
   * { box-sizing: border-box; margin: 0; }
   body { background: #888; padding: 20px; display: grid; gap: 20px; justify-content: center; }
   .card {
     width: 1080px; height: 1080px; overflow: hidden; position: relative;
-    display: grid; grid-template-rows: 560px 1fr;
-    font-family: "Open Sans", system-ui, sans-serif;
-    background: #fff; color: #000;
+    font-family: "Open Sans", system-ui, sans-serif; color: #fff; background: #2c3d50;
   }
-  .card .pic { background: #2c3d50 center / cover no-repeat; }
-  .card .text { padding: 52px 72px 120px; display: flex; flex-direction: column; gap: 18px; }
-  .card .cat { font-size: 26px; font-weight: 600; color: #8b7417; }
+  .card .pic { position: absolute; inset: 0; background: #2c3d50 center / cover no-repeat; }
+  .card .pic::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.30) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,.62) 100%);
+  }
+  .card .text {
+    position: absolute; inset: 0; padding: 120px 90px 120px;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: 26px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+  .card .cat {
+    font-size: 22px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    border-bottom: 3px solid currentColor; padding-bottom: 2px;
+  }
   .card h1 {
-    font-size: 58px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 76px; line-height: 1.08; font-weight: 800; font-style: italic; letter-spacing: -0.015em;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   .card p {
-    font-size: 28px; line-height: 1.45; color: #4a4a4a;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 31px; line-height: 1.45; font-weight: 400; color: #f2f2f2;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .card .foot {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 88px; padding: 0 72px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: #2c3d50; color: #fff; font-size: 26px; font-weight: 600;
-  }
-  .card .foot b { color: #dfb81f; font-weight: 800; }
 
-  /* No featured image: the title fills a navy field instead. */
-  .card.noimg { grid-template-rows: 1fr; background: #2c3d50; color: #fff; }
-  .card.noimg .pic { display: none; }
-  .card.noimg .text { justify-content: center; padding: 96px 96px 150px; gap: 28px; }
-  .card.noimg .cat { color: #dfb81f; }
-  .card.noimg h1 { font-size: 84px; -webkit-line-clamp: 4; }
-  .card.noimg p { color: #d6dbe1; font-size: 32px; -webkit-line-clamp: 4; }
-  .card.noimg .foot { background: #1f2d3c; }
+  /* No featured image: the same layout on the site's navy. */
+  .card.noimg .pic::after { background: none; }
+  .card.noimg .text { top: 0; justify-content: center; }
 
-  /* Living the Scandalous Life: the Substack's own colours and wordmark type. */
-  .card.ltsl { background: #fafafa; color: #1e1b4b; border: 14px solid #d9ba45; grid-template-rows: 532px 1fr; }
-  .card.ltsl .text { padding: 40px 58px 110px; }
-  .card.ltsl .cat { font-family: "Bebas Neue", sans-serif; font-size: 44px; font-weight: 400; letter-spacing: .02em; color: #1e1b4b; line-height: 1; }
+  /* Living the Scandalous Life: Bebas Neue, as on the Substack, with its gold. */
+  .card.ltsl .cat { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 40px; letter-spacing: .04em; border: 0; padding: 0; color: #fff; }
   .card.ltsl .cat span { color: #d9ba45; }
-  .card.ltsl h1 { color: #1e1b4b; }
-  .card.ltsl p { color: #363737; }
-  .card.ltsl .foot { background: #1e1b4b; padding: 0 58px; height: 84px; }
-  .card.ltsl .foot b { color: #d9ba45; }
-  .card.ltsl.noimg { background: #1e1b4b; color: #fafafa; }
-  .card.ltsl.noimg .cat, .card.ltsl.noimg h1 { color: #fafafa; }
-  .card.ltsl.noimg p { color: #ebebeb; }
-  .card.ltsl.noimg .foot { background: #15133a; }
+  .card.ltsl h1 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-style: normal; font-size: 112px; line-height: .95; letter-spacing: .01em; }
+  .card.ltsl .pic { background-color: #1e1b4b; }
+  .card.ltsl .pic::after { background: linear-gradient(to bottom, rgba(30,27,75,.25) 0%, rgba(30,27,75,.45) 45%, rgba(20,18,52,.72) 100%); }
+  .card.ltsl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #d9ba45; }
+  .card.ltsl.noimg, .card.ltsl.noimg .pic { background: #1e1b4b; }
 </style>
 </head>
 <body>
@@ -82,10 +78,6 @@ sitemap: false
     {%- endif %}
     <h1>{{ post.title }}</h1>
     <p>{{ blurb }}</p>
-  </div>
-  <div class="foot">
-    {%- if ltsl %}<span>Jonathan Pay</span><b>livingthescandalouslife.substack.com</b>
-    {%- else %}<span>Jonathan Pay</span><b>jonathanpay.com</b>{%- endif %}
   </div>
 </section>
 {%- endfor %}
