@@ -13,6 +13,7 @@ vendor/
 !/scripts/vendor-br-tools.sh
 !/scripts/vendor-alien-tools.sh
 !/scripts/vendor-design-tools.sh
+!/scripts/screenshot-cards.mjs
 /Design System/
 /archive/
 

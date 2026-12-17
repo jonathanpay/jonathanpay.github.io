@@ -95,6 +95,19 @@ jobs:
         run: bundle exec jekyll build --destination _site
         env:
           JEKYLL_ENV: production
+      # Square cards for Pixelfed: one PNG per post at assets/cards/<id>.png,
+      # taken from the built /cards/ page. The n8n "Pixelfed cards" workflow
+      # reads /cards.json and posts them. Playwright is pinned; bump it on
+      # purpose, not by accident.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright for the cards
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Screenshot the Pixelfed cards
+        run: node scripts/screenshot-cards.mjs _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
