@@ -37,6 +37,24 @@ defaults:
     values:
       sitemap: false
 
+  # Old and retired pages: keep them served, but out of the sitemap.
+  - scope:
+      path: "archive"
+    values:
+      sitemap: false
+  - scope:
+      path: "email-tools"
+    values:
+      sitemap: false
+  - scope:
+      path: "mon"
+    values:
+      sitemap: false
+  - scope:
+      path: "tue"
+    values:
+      sitemap: false
+
 exclude:
   # Not tracked here any more: the design system lives in jp-ds. Excluded as
   # well as gitignored, so a local working copy can never be published again.
