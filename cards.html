@@ -1,0 +1,93 @@
+---
+# One square card per post, for Pixelfed. scripts/screenshot-cards.mjs turns
+# each .card into assets/cards/<id>.png during the deploy; cards.json lists them
+# for n8n. Not a page for people: kept out of the sitemap and search.
+layout: null
+permalink: /cards/
+sitemap: false
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Post cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&family=Bebas+Neue&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #888; padding: 20px; display: grid; gap: 20px; justify-content: center; }
+  .card {
+    width: 1080px; height: 1080px; overflow: hidden; position: relative;
+    display: grid; grid-template-rows: 560px 1fr;
+    font-family: "Open Sans", system-ui, sans-serif;
+    background: #fff; color: #000;
+  }
+  .card .pic { background: #2c3d50 center / cover no-repeat; }
+  .card .text { padding: 52px 72px 120px; display: flex; flex-direction: column; gap: 18px; }
+  .card .cat { font-size: 26px; font-weight: 600; color: #8b7417; }
+  .card h1 {
+    font-size: 58px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card p {
+    font-size: 28px; line-height: 1.45; color: #4a4a4a;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card .foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 88px; padding: 0 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #2c3d50; color: #fff; font-size: 26px; font-weight: 600;
+  }
+  .card .foot b { color: #dfb81f; font-weight: 800; }
+
+  /* No featured image: the title fills a navy field instead. */
+  .card.noimg { grid-template-rows: 1fr; background: #2c3d50; color: #fff; }
+  .card.noimg .pic { display: none; }
+  .card.noimg .text { justify-content: center; padding: 96px 96px 150px; gap: 28px; }
+  .card.noimg .cat { color: #dfb81f; }
+  .card.noimg h1 { font-size: 84px; -webkit-line-clamp: 4; }
+  .card.noimg p { color: #d6dbe1; font-size: 32px; -webkit-line-clamp: 4; }
+  .card.noimg .foot { background: #1f2d3c; }
+
+  /* Living the Scandalous Life: the Substack's own colours and wordmark type. */
+  .card.ltsl { background: #fafafa; color: #1e1b4b; border: 14px solid #d9ba45; grid-template-rows: 532px 1fr; }
+  .card.ltsl .text { padding: 40px 58px 110px; }
+  .card.ltsl .cat { font-family: "Bebas Neue", sans-serif; font-size: 44px; font-weight: 400; letter-spacing: .02em; color: #1e1b4b; line-height: 1; }
+  .card.ltsl .cat span { color: #d9ba45; }
+  .card.ltsl h1 { color: #1e1b4b; }
+  .card.ltsl p { color: #363737; }
+  .card.ltsl .foot { background: #1e1b4b; padding: 0 58px; height: 84px; }
+  .card.ltsl .foot b { color: #d9ba45; }
+  .card.ltsl.noimg { background: #1e1b4b; color: #fafafa; }
+  .card.ltsl.noimg .cat, .card.ltsl.noimg h1 { color: #fafafa; }
+  .card.ltsl.noimg p { color: #ebebeb; }
+  .card.ltsl.noimg .foot { background: #15133a; }
+</style>
+</head>
+<body>
+{%- for post in site.posts -%}
+  {%- assign id = post.date | date: "%Y-%m-%d" | append: "-" | append: post.slug -%}
+  {%- assign img = post.image | default: post.video_poster -%}
+  {%- if img contains "://" -%}{%- assign src = img -%}{%- elsif img -%}{%- assign src = img | relative_url -%}{%- else -%}{%- assign src = nil -%}{%- endif -%}
+  {%- assign ltsl = false -%}{%- if post.canonical_url contains "livingthescandalouslife.substack.com" -%}{%- assign ltsl = true -%}{%- endif -%}
+  {%- assign blurb = post.description | default: post.pinned_dek | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 -%}
+<section class="card{% if ltsl %} ltsl{% endif %}{% unless src %} noimg{% endunless %}" id="card-{{ id }}">
+  <div class="pic"{% if src %} style="background-image:url('{{ src }}')"{% endif %}></div>
+  <div class="text">
+    {%- if ltsl %}
+    <div class="cat">Living the <span>Scandalous</span> Life</div>
+    {%- else %}
+    <div class="cat">{{ post.categories | first | default: "Writing" }}</div>
+    {%- endif %}
+    <h1>{{ post.title }}</h1>
+    <p>{{ blurb }}</p>
+  </div>
+  <div class="foot">
+    {%- if ltsl %}<span>Jonathan Pay</span><b>livingthescandalouslife.substack.com</b>
+    {%- else %}<span>Jonathan Pay</span><b>jonathanpay.com</b>{%- endif %}
+  </div>
+</section>
+{%- endfor %}
+</body>
+</html>

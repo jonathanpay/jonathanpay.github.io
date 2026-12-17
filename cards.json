@@ -1,0 +1,29 @@
+---
+# Index of the Pixelfed cards, read by the n8n "Pixelfed cards" workflow.
+# link: where the post should send people (Substack for Living the Scandalous
+# Life essays, this site for everything else). card: the square PNG made by
+# scripts/screenshot-cards.mjs during the deploy, as a path: n8n puts the
+# address it reads this file from in front of it (jonathanpay.github.io until
+# the site takes over jonathanpay.com).
+layout: null
+permalink: /cards.json
+sitemap: false
+---
+[
+{%- for post in site.posts -%}
+  {%- assign id = post.date | date: "%Y-%m-%d" | append: "-" | append: post.slug -%}
+  {%- assign ltsl = false -%}{%- if post.canonical_url contains "livingthescandalouslife.substack.com" -%}{%- assign ltsl = true -%}{%- endif -%}
+  {%- assign blurb = post.description | default: post.pinned_dek | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 45 -%}
+  {
+    "id": {{ id | jsonify }},
+    "date": {{ post.date | date_to_xmlschema | jsonify }},
+    "title": {{ post.title | jsonify }},
+    "summary": {{ blurb | jsonify }},
+    "category": {{ post.categories | first | jsonify }},
+    "series": {% if ltsl %}"Living the Scandalous Life"{% else %}null{% endif %},
+    "link": {% if ltsl %}{{ post.canonical_url | jsonify }}{% else %}{{ post.url | absolute_url | jsonify }}{% endif %},
+    "card": {{ "/assets/cards/" | append: id | append: ".png" | jsonify }},
+    "image_credit": {{ post.image_credit | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
