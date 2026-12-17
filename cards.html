@@ -16,7 +16,7 @@ sitemap: false
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&family=Bebas+Neue&display=swap">
 <style>
   /* Matches Jon's hand-made Pixelfed shares: the featured image fills the
-     square under a dark wash, with the category, title and opening lines
+     square under a navy wash, with the category, title and opening lines
      centred over the lower half. */
   * { box-sizing: border-box; margin: 0; }
   body { background: #888; padding: 20px; display: grid; gap: 20px; justify-content: center; }
@@ -27,7 +27,7 @@ sitemap: false
   .card .pic { position: absolute; inset: 0; background: #2c3d50 center / cover no-repeat; }
   .card .pic::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,.30) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,.62) 100%);
+    background: linear-gradient(to bottom, rgba(44,61,80,.38) 0%, rgba(44,61,80,.55) 45%, rgba(31,45,60,.80) 100%);
   }
   .card .text {
     position: absolute; inset: 0; padding: 120px 90px 120px;
@@ -51,12 +51,14 @@ sitemap: false
   .card.noimg .pic::after { background: none; }
   .card.noimg .text { top: 0; justify-content: center; }
 
-  /* Living the Scandalous Life: Bebas Neue, as on the Substack, with its gold. */
+  /* Living the Scandalous Life: Bebas Neue, as on the Substack, with its gold.
+     No colour wash: its images are mostly black and white with gold kintsugi
+     lines. A shadow at the foot keeps the text readable. */
   .card.ltsl .cat { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 40px; letter-spacing: .04em; border: 0; padding: 0; color: #fff; }
   .card.ltsl .cat span { color: #d9ba45; }
   .card.ltsl h1 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-style: normal; font-size: 112px; line-height: .95; letter-spacing: .01em; }
   .card.ltsl .pic { background-color: #1e1b4b; }
-  .card.ltsl .pic::after { background: linear-gradient(to bottom, rgba(30,27,75,.25) 0%, rgba(30,27,75,.45) 45%, rgba(20,18,52,.72) 100%); }
+  .card.ltsl .pic::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
   .card.ltsl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #d9ba45; }
   .card.ltsl.noimg, .card.ltsl.noimg .pic { background: #1e1b4b; }
 </style>
